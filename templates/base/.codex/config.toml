@@ -1,0 +1,8 @@
+# Minimal Codex configuration.
+# Projects can evolve this file as conventions, tools, and policies mature.
+
+[project]
+name = "ai-engineering-playbook-template"
+
+[runtime]
+approval_policy = "on-request"

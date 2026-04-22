@@ -1,0 +1,22 @@
+{
+  "name": "ai-bootstrap",
+  "version": "0.1.0",
+  "description": "Bootstrap AI engineering project templates into an existing repository.",
+  "type": "module",
+  "bin": {
+    "ai-bootstrap": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "postbuild": "chmod +x dist/index.js"
+  },
+  "dependencies": {
+    "fs-extra": "^11.3.2",
+    "inquirer": "^12.10.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^24.6.0",
+    "typescript": "^5.9.3"
+  }
+}
