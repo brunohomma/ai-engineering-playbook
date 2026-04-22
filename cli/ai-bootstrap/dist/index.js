@@ -7,6 +7,18 @@ import { copyDirectory } from "./utils/file.js";
 import { ensureGitignoreEntries } from "./utils/gitignore.js";
 const TEMPLATE_BASE = path.join(homedir(), "workspace", "tools", "ai-engineering-playbook", "templates", "base");
 async function run() {
+    const args = process.argv.slice(2);
+    const [command] = args;
+    if (!command || command === "--help" || command === "-h" || command === "help") {
+        printHelp();
+        return;
+    }
+    if (command !== "init") {
+        console.error(`[ai-bootstrap] Unknown command: ${command}`);
+        console.error("[ai-bootstrap] Run 'ai-bootstrap --help' to see available commands.");
+        process.exitCode = 1;
+        return;
+    }
     const projectRoot = process.cwd();
     const aiTarget = path.join(projectRoot, ".ai");
     const codexTarget = path.join(projectRoot, ".codex");
@@ -38,6 +50,21 @@ async function run() {
     console.log("[ai-bootstrap] Updating .gitignore...");
     await ensureGitignoreEntries(projectRoot, [".ai-local/", ".codex/"]);
     console.log("[ai-bootstrap] Bootstrap completed successfully.");
+}
+function printHelp() {
+    console.log(`ai-bootstrap
+
+Usage:
+  ai-bootstrap init
+  ai-bootstrap --help
+
+Commands:
+  init      Copy .ai and .codex templates into the current project
+  help      Show CLI usage information
+
+Options:
+  -h, --help  Show CLI usage information
+`);
 }
 run().catch((error) => {
     const message = error instanceof Error ? error.message : "Unknown error";
